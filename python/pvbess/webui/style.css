@@ -391,6 +391,19 @@ canvas { width: 100%; display: block; }
   margin: 18px 0 6px;
 }
 
+.engine-status {
+  position: fixed;
+  bottom: 14px;
+  right: 14px;
+  z-index: 50;
+  background: var(--accent);
+  color: #fff;
+  padding: 6px 11px;
+  border-radius: 8px;
+  font-size: 12px;
+  box-shadow: var(--shadow);
+}
+
 /* ---- project timeline ---- */
 .timeline { margin: 8px 0 16px; }
 .timeline-row { display: grid; grid-template-columns: 80px 1fr; align-items: center; gap: 10px; margin: 6px 0; }

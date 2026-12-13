@@ -8,9 +8,24 @@ const WHEEL_FILE = "__WHEEL__"; // injected at build time
 
 let bridgeReady = null;
 
+function setEngineStatus(text, done = false) {
+  let el = document.getElementById("engine-status");
+  if (!el) {
+    el = document.createElement("div");
+    el.id = "engine-status";
+    el.className = "engine-status";
+    document.body.appendChild(el);
+  }
+  el.textContent = text;
+  if (done) {
+    setTimeout(() => el.remove(), 2500);
+  }
+}
+
 function loadBridge() {
   if (bridgeReady) return bridgeReady;
   bridgeReady = (async () => {
+    setEngineStatus("Loading Python engine (first visit ~10 MB)...");
     const pyodide = await loadPyodide({ indexURL: PYODIDE_URL });
     await pyodide.loadPackage(["numpy", "micropip"]);
     const micropip = pyodide.pyimport("micropip");
@@ -18,6 +33,7 @@ function loadBridge() {
       deps: false,
     });
     pyodide.runPython("from pvbess import bridge");
+    setEngineStatus("Python engine ready", true);
     return pyodide;
   })();
   return bridgeReady;
@@ -43,4 +59,7 @@ window.PVBESS_API = {
 };
 
 // Warm up in the background so the first click is fast.
-loadBridge().catch((error) => console.error("Pyodide failed to load", error));
+loadBridge().catch((error) => {
+  setEngineStatus("Python engine failed to load - see the console");
+  console.error("Pyodide failed to load", error);
+});
