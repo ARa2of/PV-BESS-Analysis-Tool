@@ -276,6 +276,7 @@
         <button id="optimise-pcns">Optimise night charging</button>
         <span id="pcns-status" class="muted small"></span>
       </div>
+      <p id="pcns-time-hint" class="time-hint"></p>
       </div>
 
       <h2>4 &middot; Tariff</h2>
@@ -303,11 +304,13 @@
 
       <div class="row wrap small analysis-only" style="margin-top:10px">
         <label class="checkbox"><input type="checkbox" id="multi-year"> Multi-year simulation with capacity fade</label>
+        <span id="multiyear-time-hint" class="time-hint"></span>
       </div>
       <div class="row run-row analysis-only">
         <button id="run" class="primary" disabled>Run analysis</button>
         <span id="run-status" class="muted"></span>
       </div>
+      <p id="run-time-hint" class="time-hint analysis-only"></p>
       <p class="muted small analysis-only">Next steps: sizing optimisation and map-based location selection.</p>
     </section>
     </div>
@@ -393,6 +396,7 @@
         <button id="run-sizing" class="primary">Run sizing optimisation</button>
         <span id="sizing-status" class="muted"></span>
       </div>
+      <p id="sizing-time-hint" class="time-hint"></p>
     </section>
     <section class="panel">
       <div class="panel-head">

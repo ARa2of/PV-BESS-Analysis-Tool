@@ -251,6 +251,7 @@ canvas { width: 100%; display: block; }
   color: var(--accent);
 }
 .tiny { font-size: 10.5px; line-height: 1.35; }
+.time-hint { font-size: 11.5px; color: var(--muted); margin: 2px 0 0; }
 @media (max-width: 720px) {
   .generator-columns { grid-template-columns: 1fr; }
 }

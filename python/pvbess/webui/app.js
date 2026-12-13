@@ -1446,3 +1446,18 @@ function drawChart(canvas, series, opts = {}) {
 applyPreset("DT");
 refreshEvSummary();
 applySizingMode();
+
+// Rough time estimates, longer in the in-browser (Pyodide) build.
+const browserEngine = Boolean(API.capabilities && API.capabilities.coarseGrid);
+$("run-time-hint").textContent = browserEngine
+  ? "Estimated run time: 15-30 s in this browser version."
+  : "Estimated run time: a few seconds.";
+$("multiyear-time-hint").textContent = browserEngine
+  ? "Adds ~30-60 s in the browser."
+  : "Adds a few seconds.";
+$("pcns-time-hint").textContent = browserEngine
+  ? "Estimated: 30-60 s in this browser version."
+  : "Estimated: 5-10 s.";
+$("sizing-time-hint").textContent = browserEngine
+  ? "Estimated: 1-3 min in this browser version - the page may be unresponsive while it runs (click Wait)."
+  : "Estimated: 20-60 s.";

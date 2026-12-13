@@ -314,6 +314,63 @@ The map needs either internet tiles (Leaflet/OSM) or an offline UK outline.
 - **Multi-year simulation** (optional) and the **BESS SoH chart** with the
   linear decline, multi-year curve, 60% limit and warranty line.
 
+---
+
+## 9. V2.0 (Beta) work log - December 2026
+
+### Released
+- V2 committed on branch `v2.0-beta`, tag `v2.0.0-beta`, GitHub release
+  (marked latest) and merged into `main` (PR #2). V1 remains at tags 1.2-1.5.
+- Relicensed V2 under **AGPL-3.0** (V1 releases stay MIT).
+- Published to **PyPI** as `pvbess 2.0.0b1` (trusted publishing via
+  `publish.yml`); install with `pip install --pre pvbess`.
+- CI workflow (`tests.yml`) runs the suite on Python 3.11/3.12/3.13.
+
+### Engine (Python)
+- Full port of the PVBT analysis engine; reproduces Tables II and III.
+- Corrected mode (`ModelOptions.fixed()`): export clipping, calendar seasons,
+  exact night-charge energy, exact replacement pricing, corrected combined
+  CBAs, and an efficiency-aware discharge limit (energy conservation).
+- Seasonal tariff windows (winter/summer) and per-day price profiles.
+- Multi-year simulation with capacity fade.
+- Night-charging fraction optimiser (pattern search).
+- Sizing: PV / BESS / both modes, warranty and per-battery SoH lifetime
+  scenarios, night-charging optimisation inside the sizing.
+- PVGIS client (typical year averaged over the last five years).
+- JSON bridge for the browser build.
+
+### Web UI
+- Landing page with Home / PV-BESS Analysis / PV-BESS Sizing navigation and
+  per-tool sub-tabs; logo; V2.0 badge; footer with copyright and citation.
+- CSV/XLSX upload with preview and column mapping; resolution
+  auto-detection and resampling.
+- Three-column profile generators (demand / PV / EV), Power NI flat and
+  Economy 7 tariffs with winter/summer windows, editable economic assumptions.
+- Charts: demand, net demand (EV / EV+PV / EV+PV+BESS), PV, SoC, yearly SoH
+  by day; SoH lifetime chart with linear decline, multi-year curve, 60% limit
+  and warranty line.
+- PDF export (print report including chart images).
+- PVGIS as an online PV source; negative values clipped.
+
+### Static deployment (free)
+- Pyodide build: `static/pyodide-boot.js` + `scripts/build_static.py` +
+  `.github/workflows/pages.yml`; runs the Python engine in the browser from a
+  159 KB wheel (Pyodide and numpy dominate the download).
+- PVGIS and fine optimisation grids are disabled in the browser build
+  (CORS, speed).
+
+### Tests
+- 95 automated tests: unit, fixed-mode, seasonal tariffs, multi-year,
+  arbitrage optimisation, sizing modes, paper reproduction, bridge and web API.
+
+### Open items
+- Enable the `pages` push trigger once GitHub Pages is enabled.
+- In-browser computations block the UI thread (the spinner now paints
+  first); a Web Worker would remove the freeze.
+- Replace the grid search with NOMAD/GWO if desired.
+- Map-based location picker not implemented.
+
+
 
 
 
