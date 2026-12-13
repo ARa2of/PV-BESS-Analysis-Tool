@@ -1,8 +1,20 @@
-# PV-BESS Tool [PVBT] (Analysis and Sizing tool for the small-scale PV/BESS)
+# PV-BESS Tool (PVBT) - V 2.0 (Beta)
 
-![PVBT](https://user-images.githubusercontent.com/69669859/104011567-3a54f780-51a6-11eb-9295-5aebd8e59f5e.png)
+<img src="docs/logo.png" alt="PVBT logo" width="260">
 
-[![DOI](https://zenodo.org/badge/327884914.svg)](https://zenodo.org/badge/latestdoi/327884914)
+V 2.0 adds a complete Python port of the MATLAB tool with a local web interface:
+PV-BESS analysis (five CBAs), sizing optimisation, profile generators, PVGIS data and
+Power NI tariffs.
+
+- **Full Python tool / web app**: see [`python/README.md`](python/README.md)
+- **Quick start**: `cd python`, `pip install -e ".[test,plot]"`, `python -m pvbess.web`
+- **Release notes**: [`RELEASE_NOTES.md`](RELEASE_NOTES.md)
+- **Original V1 (MATLAB)**: unchanged in `PVBT/` and `PVBTOptimization/`, preserved in the
+  git history and the `1.5` tag.
+
+---
+
+## V1 - original documentation (unchanged)
 
 [![View PV-BESS Analysis and Sizing Tool (PVBT) on File Exchange](https://www.mathworks.com/matlabcentral/images/matlab-file-exchange.svg)](https://uk.mathworks.com/matlabcentral/fileexchange/98279-pv-bess-analysis-and-sizing-tool-pvbt)
 

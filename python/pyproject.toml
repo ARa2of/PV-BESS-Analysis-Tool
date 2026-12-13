@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pvbess"
+version = "2.0.0b1"
+description = "Python port of the PV-BESS techno-economic analysis and sizing tool (PVBT)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "PV-BESS Tool contributors" }]
+dependencies = ["numpy>=1.24"]
+
+[project.optional-dependencies]
+plot = ["matplotlib>=3.7"]
+test = ["pytest>=7"]
+
+[project.scripts]
+pvbess = "pvbess.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["pvbess*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
