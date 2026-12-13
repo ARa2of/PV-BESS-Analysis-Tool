@@ -166,7 +166,8 @@ Non-functional: reproducibility (cite paper + repo), MIT licence notice, validat
 4. Target users (researchers / installers / homeowners) → affects UI depth.
 5. Do we want multi-country tariffs and currencies from day one?
 6. Should we add new features the paper lists as future work (ancillary services, DC-coupled systems, heat pumps)?
-7. Licensing/attribution: keep MIT, credit original author and paper.
+7. Licensing/attribution: AGPL-3.0 for V2 (V1 releases remain MIT), credit
+   original author and paper.
 
 ---
 
@@ -262,7 +263,7 @@ untouched. Corrected behaviour:
    corrected mode conserves energy.
 
 ### Web tool V 2.0 (Beta) (`python -m pvbess.web`)
-Local stdlib HTTP server + vanilla HTML/CSS/JS in `python/web`:
+Local stdlib HTTP server + vanilla HTML/CSS/JS in `python/pvbess/webui`:
 - CSV/XLSX upload (XLSX parsed server-side with a minimal stdlib reader), a
   help circle describing the file format, a first-rows preview and column
   mapping (demand / PV / EV / none);

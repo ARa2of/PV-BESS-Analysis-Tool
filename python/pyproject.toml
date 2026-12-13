@@ -5,11 +5,28 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "pvbess"
 version = "2.0.0b1"
-description = "Python port of the PV-BESS techno-economic analysis and sizing tool (PVBT)"
+description = "Techno-economic analysis and sizing of small-scale PV and battery systems (Python port of PVBT)"
 readme = "README.md"
 requires-python = ">=3.10"
-license = { text = "MIT" }
-authors = [{ name = "PV-BESS Tool contributors" }]
+license = { text = "AGPL-3.0-or-later" }
+authors = [{ name = "Ahmed A.Raouf Mohamed" }]
+keywords = [
+  "solar",
+  "photovoltaic",
+  "battery",
+  "energy storage",
+  "BESS",
+  "techno-economic",
+  "sizing",
+  "self-consumption",
+  "rainflow",
+]
+classifiers = [
+  "Intended Audience :: Science/Research",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Energy",
+]
 dependencies = ["numpy>=1.24"]
 
 [project.optional-dependencies]
@@ -19,8 +36,15 @@ test = ["pytest>=7"]
 [project.scripts]
 pvbess = "pvbess.cli:main"
 
+[project.urls]
+Homepage = "https://github.com/ARa2of/PV-BESS-Analysis-Tool"
+Paper = "https://doi.org/10.1109/TEC.2021.3107103"
+
 [tool.setuptools.packages.find]
 include = ["pvbess*"]
+
+[tool.setuptools.package-data]
+pvbess = ["webui/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

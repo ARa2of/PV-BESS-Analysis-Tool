@@ -39,7 +39,7 @@ from pvbess.params import (
 )
 from pvbess.tariffs import Tariff
 
-WEB_DIR = Path(__file__).resolve().parent.parent / "web"
+WEB_DIR = Path(__file__).resolve().parent / "webui"
 
 
 # ---------------------------------------------------------------------------

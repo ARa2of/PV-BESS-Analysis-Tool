@@ -48,6 +48,7 @@ python -m pvbess --inputs ../PVBT/Inputs.csv --tariff DT   # command line
 
 ## Notes
 
+- Licence: AGPL-3.0-or-later for V2; the V1 MATLAB releases (tags 1.2-1.5) remain MIT.
 - Default assumptions use current UK values (Power NI tariffs, Naked Solar market prices,
   Bank Rate). The 2021 paper values remain available and are pinned by the tests.
 - Not financial or engineering advice; see the in-app limitations.

@@ -38,7 +38,7 @@ python -m pvbess.web
 
 Then open http://127.0.0.1:8765.  No extra dependencies are needed: the
 server uses the Python standard library and the UI is plain HTML/CSS/JS
-(``python/web``), so it can be edited and reloaded directly.
+(``python/pvbess/webui``), so it can be edited and reloaded directly.
 
 Current features: CSV/Excel upload (or the bundled London example), system
 type (battery only / battery+PV / battery+EV+PV), editable BESS, PV and
@@ -78,4 +78,17 @@ pvbess/
   model.py        orchestration (one call -> all results)
   report.py       text report and matplotlib figures
   cli.py          command line entry point
+  web.py          local web server (stdlib)
+  webui/          HTML/CSS/JS front-end served by web.py
+  pvgis.py        PVGIS API client
+  sizing.py       PV/BESS sizing optimisation
+  multiyear.py    multi-year simulation with capacity fade
 ```
+
+## Publishing (maintainers)
+
+- **PyPI**: the `publish` GitHub workflow builds and uploads the package on every
+  `v*` tag. Configure PyPI trusted publishing once for this repository (environment
+  `pypi`) - no API token needs to be stored.
+- **Static web demo (GitHub Pages)**: not built yet - planned as a Pyodide version of
+  the web UI so the tool can run entirely in the browser for free.
