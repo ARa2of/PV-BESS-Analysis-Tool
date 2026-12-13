@@ -937,7 +937,7 @@ function renderSizing(data) {
   };
 
   const unitsTable = (units, years) => `
-    <table>
+    <table class="responsive">
       <thead><tr>
         <th>#</th><th>Year</th><th>Price [£/kWh]</th><th>Size [kWh]</th>
         <th>Power [kW]</th><th>Lifetime [y]</th><th>Annual saving</th><th>SoH at end</th><th>NPV</th><th>AROI</th>
@@ -947,16 +947,16 @@ function renderSizing(data) {
           .map(
             (u, k) => `
           <tr>
-            <td>${k + 1}</td>
-            <td>${years[k] ?? "-"}</td>
-            <td>${u.price_gbp_per_kwh.toFixed(0)}</td>
-            <td>${u.capacity_kwh.toFixed(2)}</td>
-            <td>${u.power_kw.toFixed(2)}</td>
-            <td>${u.lifetime_years.toFixed(0)}</td>
-            <td>${money(u.annual_savings_gbp)}</td>
-            <td>${u.soh_at_end_pct.toFixed(1)} %</td>
-            <td class="${u.npv < 0 ? "neg" : "pos"}">${money(u.npv)}</td>
-            <td>${u.aroi_pct.toFixed(2)} %</td>
+            <td class="row-title">BESS #${k + 1}</td>
+            <td data-label="Year">${years[k] ?? "-"}</td>
+            <td data-label="Price [£/kWh]">${u.price_gbp_per_kwh.toFixed(0)}</td>
+            <td data-label="Size [kWh]">${u.capacity_kwh.toFixed(2)}</td>
+            <td data-label="Power [kW]">${u.power_kw.toFixed(2)}</td>
+            <td data-label="Lifetime [y]">${u.lifetime_years.toFixed(0)}</td>
+            <td data-label="Annual saving">${money(u.annual_savings_gbp)}</td>
+            <td data-label="SoH at end">${u.soh_at_end_pct.toFixed(1)} %</td>
+            <td data-label="NPV" class="${u.npv < 0 ? "neg" : "pos"}">${money(u.npv)}</td>
+            <td data-label="AROI">${u.aroi_pct.toFixed(2)} %</td>
           </tr>`
           )
           .join("")}
@@ -969,7 +969,7 @@ function renderSizing(data) {
     ${timeline(units, years)}
     ${unitsTable(units, years)}`;
 
-  const pvLabel = data.mode === "pv" ? "PV+BESS" : "PV";
+  const pvLabel = data.mode === "pv" ? "PV+BESS" : "PV (Only)";
   $("sizing-results").innerHTML = `
     <div class="cards">
       ${card(data.mode === "bess" ? "PV size (fixed)" : "Optimal PV size", data.pv_size_kwp.toFixed(1), "kWp")}
@@ -982,6 +982,7 @@ function renderSizing(data) {
       payback ${data.pv_payback_years === null ? "N/A" : `${data.pv_payback_years.toFixed(0)} y`} &middot;
       annual saving ${money(data.pv_annual_savings_gbp)}
     </p>
+    ${decisionSummary(data)}
     ${data.charge_fractions && data.charge_fractions.length && data.bess_units.length
       ? `<p class="muted small">Night charging (optimised): winter ${Math.round(data.charge_fractions[0] * 100)}% &middot; spring ${Math.round(data.charge_fractions[1] * 100)}% &middot; summer ${Math.round(data.charge_fractions[2] * 100)}% &middot; autumn ${Math.round(data.charge_fractions[3] * 100)}%</p>`
       : ""}
@@ -1030,9 +1031,9 @@ function renderResults(data) {
     [`BESS SoH after ${s.bess_lifetime_years} years (linear decline) [%]`, s.soh_after_lifetime_pct],
   ];
   const billTable = `
-    <table>
+    <table class="responsive">
       <thead><tr><th>One-year results</th><th>Value</th></tr></thead>
-      <tbody>${billRows.map(([label, v]) => `<tr><td>${label}</td><td>${typeof v === "number" ? v.toFixed(2) : v}</td></tr>`).join("")}</tbody>
+      <tbody>${billRows.map(([label, v]) => `<tr><td>${label}</td><td data-label="">${typeof v === "number" ? v.toFixed(2) : v}</td></tr>`).join("")}</tbody>
     </table>`;
 
   const cbaRows =
@@ -1041,7 +1042,7 @@ function renderResults(data) {
       : data.cba;
 
   const cbaTable = `
-    <table>
+    <table class="responsive">
       <thead><tr>
         <th>Cost-benefit analysis</th><th>Total savings</th><th>NPV</th>
         <th>AROI</th><th>Payback</th><th>Required Subsidy</th>
@@ -1060,12 +1061,12 @@ function renderResults(data) {
           const years = note ? ` <span class="muted">${note}</span>` : "";
           return `
           <tr>
-            <td>${row.label}${years}</td>
-            <td>${money(row.total_savings)}</td>
-            <td class="${row.npv < 0 ? "neg" : "pos"}">${money(row.npv)}</td>
-            <td>${row.aroi_pct.toFixed(2)} %</td>
-            <td>${formatPayback(row)}</td>
-            <td>${num(row.subsidy)} ${row.subsidy_unit}</td>
+            <td class="row-title">${row.label}${years}</td>
+            <td data-label="Total savings">${money(row.total_savings)}</td>
+            <td data-label="NPV" class="${row.npv < 0 ? "neg" : "pos"}">${money(row.npv)}</td>
+            <td data-label="AROI">${row.aroi_pct.toFixed(2)} %</td>
+            <td data-label="Payback">${formatPayback(row)}</td>
+            <td data-label="Required Subsidy">${num(row.subsidy)} ${row.subsidy_unit}</td>
           </tr>`;
         }).join("")}
       </tbody>
@@ -1178,6 +1179,49 @@ function drawSohChart(summary, multiYear) {
   });
 }
 
+/* Extra decision metrics for the sizing results. */
+function decisionSummary(data) {
+  const bessSaving = (units) => units.reduce((sum, u) => sum + u.annual_savings_gbp, 0);
+  const bessCapex = (units) => units.reduce((sum, u) => sum + u.capex, 0);
+  const rows = [
+    ["PV AROI (Only)", `${data.pv_aroi_pct.toFixed(2)} %`],
+    ["Annual saving - PV (Only)", money(data.pv_annual_savings_gbp)],
+  ];
+  if (data.bess_units.length) {
+    const warrantyDelta = data.project_npv - data.pv_npv;
+    const sohDelta = data.project_npv_soh - data.pv_npv;
+    rows.push(
+      ["Project AROI - warranty lifetime", `${data.project_aroi_pct.toFixed(2)} %`],
+      ["Project AROI - SoH-based lifetime", `${data.project_aroi_soh_pct.toFixed(2)} %`],
+      ["BESS (Only) saving - sum over units (warranty)", money(bessSaving(data.bess_units))],
+      ["BESS (Only) saving - sum over units (SoH-based)", money(bessSaving(data.soh_bess_units))],
+      [
+        "PV+BESS saving - sum over units (warranty)",
+        money(data.pv_annual_savings_gbp + bessSaving(data.bess_units)),
+      ],
+      [
+        "PV+BESS saving - sum over units (SoH-based)",
+        money(data.pv_annual_savings_gbp + bessSaving(data.soh_bess_units)),
+      ],
+      ["BESS (Only) capital cost (warranty)", money(bessCapex(data.bess_units))],
+      ["BESS (Only) capital cost (SoH-based)", money(bessCapex(data.soh_bess_units))],
+      ["Battery vs no battery - warranty", money(warrantyDelta), warrantyDelta < 0 ? "neg" : "pos"],
+      ["Battery vs no battery - SoH-based", money(sohDelta), sohDelta < 0 ? "neg" : "pos"]
+    );
+  }
+  return `
+    <h3 class="section-title">Decision summary</h3>
+    <table class="responsive">
+      <thead><tr><th>Indicator</th><th>Value</th></tr></thead>
+      <tbody>${rows
+        .map(
+          ([label, value, cls]) =>
+            `<tr><td>${label}</td><td data-label="" class="${cls || ""}">${value}</td></tr>`
+        )
+        .join("")}</tbody>
+    </table>`;
+}
+
 /* Optional multi-year simulation (capacity fade affecting dispatch). */
 function renderMultiYear(m) {
   if (!m) return "";
@@ -1189,11 +1233,11 @@ function renderMultiYear(m) {
     .map(
       (soh, i) => `
       <tr>
-        <td>${i + 1}</td>
-        <td>${m.capacity_start_of_year[i].toFixed(2)}</td>
-        <td>${(soh * 100).toFixed(2)}</td>
-        <td>${m.annual_savings[i].toFixed(0)}</td>
-        <td class="${m.cumulative_npv[i] < 0 ? "neg" : "pos"}">${m.cumulative_npv[i].toFixed(0)}</td>
+        <td class="row-title">Year ${i + 1}</td>
+        <td data-label="Capacity [kWh]">${m.capacity_start_of_year[i].toFixed(2)}</td>
+        <td data-label="SoH [%]">${(soh * 100).toFixed(2)}</td>
+        <td data-label="Annual saving [£]">${m.annual_savings[i].toFixed(0)}</td>
+        <td data-label="Cumulative NPV [£]" class="${m.cumulative_npv[i] < 0 ? "neg" : "pos"}">${m.cumulative_npv[i].toFixed(0)}</td>
       </tr>`
     )
     .join("");
@@ -1205,7 +1249,7 @@ function renderMultiYear(m) {
       payback ${m.payback_years === null ? "N/A" : `${m.payback_years.toFixed(0)} y`}
     </p>
     <div class="preview-scroll">
-      <table>
+      <table class="responsive">
         <thead><tr>
           <th>Year</th><th>BESS capacity [kWh]</th><th>SoH [%]</th>
           <th>Annual saving [£]</th><th>Cumulative NPV [£]</th>
@@ -1453,5 +1497,5 @@ $("pcns-time-hint").textContent = browserEngine
   ? "Estimated: 30-60 s in this browser version."
   : "Estimated: 5-10 s.";
 $("sizing-time-hint").textContent = browserEngine
-  ? "Estimated: 1-3 min in this browser version - the page may be unresponsive while it runs (click Wait)."
-  : "Estimated: 20-60 s.";
+  ? 'Estimated: 1-3 min in this browser version. If the browser shows "This page isn\'t responding", click Wait - it is still computing.'
+  : 'Estimated: 20-60 s. If the browser shows "This page isn\'t responding", click Wait - it is still computing.';
