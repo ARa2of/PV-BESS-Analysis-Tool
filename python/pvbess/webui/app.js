@@ -597,19 +597,22 @@ function refreshEstimateText() {
     heating: $("gen-house-heating").value,
   });
   $("gen-house-estimate-text").textContent = `Estimated ≈ ${estimate.toLocaleString()} kWh/year`;
+  // Keep the annual demand in sync unless the user typed their own value.
+  if (annualKwhAuto) $("gen-house-kwh").value = String(estimate);
 }
+
+// True while the annual demand field follows the household estimate.
+let annualKwhAuto = true;
+$("gen-house-kwh").addEventListener("input", () => {
+  annualKwhAuto = false;
+});
 
 ["gen-house-people", "gen-house-type", "gen-house-heating"].forEach((id) =>
   $(id).addEventListener("change", refreshEstimateText)
 );
 
 $("gen-house-estimate").addEventListener("click", () => {
-  const estimate = estimateAnnualDemand({
-    occupants: Number($("gen-house-people").value),
-    houseType: $("gen-house-type").value,
-    heating: $("gen-house-heating").value,
-  });
-  $("gen-house-kwh").value = String(estimate);
+  annualKwhAuto = true;
   refreshEstimateText();
 });
 
