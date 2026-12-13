@@ -1499,3 +1499,8 @@ $("pcns-time-hint").textContent = browserEngine
 $("sizing-time-hint").textContent = browserEngine
   ? 'Estimated: 1-3 min in this browser version. If the browser shows "This page isn\'t responding", click Wait - it is still computing.'
   : 'Estimated: 20-60 s. If the browser shows "This page isn\'t responding", click Wait - it is still computing.';
+if (browserEngine) {
+  $("browser-limit-note").textContent =
+    "Browser version (light): reduced optimisation grid (0.25 kWp / 0.5 kWh) and no PVGIS - use the full Python package for finer results.";
+  $("browser-limit-note").classList.remove("hidden");
+}
