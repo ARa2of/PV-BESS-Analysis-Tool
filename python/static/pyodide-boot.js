@@ -41,6 +41,11 @@ function loadBridge() {
 
 async function callBridge(fn, payload) {
   const pyodide = await loadBridge();
+  // Give the browser a chance to paint the "running" spinner before the
+  // synchronous Python computation blocks the main thread.
+  await new Promise((resolve) =>
+    requestAnimationFrame(() => setTimeout(resolve, 30))
+  );
   pyodide.globals.set("__payload_json", JSON.stringify(payload));
   const result = pyodide.runPython(
     `getattr(bridge, ${JSON.stringify(fn)})(__payload_json)`
