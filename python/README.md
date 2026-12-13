@@ -2,19 +2,29 @@
 
 <img src="../docs/logo.png" alt="PVBT logo" width="220">
 
-This package is a faithful Python port of the original MATLAB **PVBT** tool
-(`../PVBT/`, `../PVBTOptimization/`), which accompanies the paper:
+This package is the Python implementation of the **PVBT** tool (originally
+MATLAB, kept in `../PVBT/` and `../PVBTOptimization/`), which accompanies the
+paper:
 
 > A. A. R. Mohamed, R. J. Best, X. A. Liu and D. J. Morrow,
 > "A Comprehensive Robust Techno-Economic Analysis and Sizing Tool for the
 > Small-Scale PV and BESS," *IEEE Transactions on Energy Conversion*, 2021,
 > doi: 10.1109/TEC.2021.3107103.
 
-The legacy MATLAB scripts are kept untouched for historical documentation.
-This port aims to reproduce the published results first; fixes and upgrades
-come afterwards (see `../docs/NOTES.md` for the full list of known issues).
+It reproduces the paper's published results and extends the original with a
+web interface, profile generators, PVGIS data, Northern Ireland tariffs, a
+multi-year simulation and an optimiser for the night-charging settings (see
+`../docs/NOTES.md` for the details and known issues).
 
 ## Install
+
+From PyPI (beta):
+
+```powershell
+pip install --pre pvbess
+```
+
+Or from a source checkout (for development):
 
 ```powershell
 cd python
@@ -83,12 +93,10 @@ pvbess/
   pvgis.py        PVGIS API client
   sizing.py       PV/BESS sizing optimisation
   multiyear.py    multi-year simulation with capacity fade
+  bridge.py       JSON bridge for the browser (Pyodide) build
 ```
 
-## Publishing (maintainers)
+## Citation
 
-- **PyPI**: the `publish` GitHub workflow builds and uploads the package on every
-  `v*` tag. Configure PyPI trusted publishing once for this repository (environment
-  `pypi`) - no API token needs to be stored.
-- **Static web demo (GitHub Pages)**: not built yet - planned as a Pyodide version of
-  the web UI so the tool can run entirely in the browser for free.
+If you use this tool in research, please cite the paper above. The tool is
+released under the AGPL-3.0 licence (the V1 MATLAB releases remain MIT).

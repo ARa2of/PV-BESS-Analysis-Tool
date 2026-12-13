@@ -6,8 +6,9 @@ V 2.0 adds a complete Python port of the MATLAB tool with a local web interface:
 PV-BESS analysis (five CBAs), sizing optimisation, profile generators, PVGIS data and
 Power NI tariffs.
 
-- **Full Python tool / web app**: see [`python/README.md`](python/README.md)
-- **Quick start**: `cd python`, `pip install -e ".[test,plot]"`, `python -m pvbess.web`
+- **Full Python tool / web app**: see [`python/README.md`](python/README.md) -
+  `pip install --pre pvbess`, then `python -m pvbess.web`
+- **Quick start from source**: `cd python`, `pip install -e ".[test,plot]"`, `python -m pvbess.web`
 - **Release notes**: [`RELEASE_NOTES.md`](RELEASE_NOTES.md)
 - **Licence**: AGPL-3.0 for V2 (the V1 releases remain MIT).
 - **Original V1 (MATLAB)**: unchanged in `PVBT/` and `PVBTOptimization/`, preserved in the

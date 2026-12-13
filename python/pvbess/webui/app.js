@@ -2,6 +2,27 @@
 
 const $ = (id) => document.getElementById(id);
 
+/* API layer: HTTP calls in the local web tool, direct Python calls when the
+   page runs in the browser under Pyodide (window.PVBESS_API is injected by
+   pyodide-boot.js in the static build). */
+async function postJson(url, payload) {
+  const response = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+  return response.json();
+}
+
+const API = window.PVBESS_API || {
+  run: (payload) => postJson("/api/run", payload),
+  size: (payload) => postJson("/api/size", payload),
+  optimizeArbitrage: (payload) => postJson("/api/optimize-arbitrage", payload),
+  pvProfile: (payload) => postJson("/api/pv-profile", payload),
+  parseXlsx: (payload) => postJson("/api/parse-xlsx", payload),
+  capabilities: { pvgis: true },
+};
+
 const state = {
   demand: null,
   pv: null,
@@ -448,12 +469,7 @@ $("file").addEventListener("change", async (event) => {
         reader.onerror = reject;
         reader.readAsDataURL(file);
       });
-      const response = await fetch("/api/parse-xlsx", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ content_base64: base64 }),
-      });
-      const payload = await response.json();
+      const payload = await API.parseXlsx({ content_base64: base64 });
       if (payload.error) throw new Error(payload.error);
       setRows(payload.rows, file.name);
     }
@@ -563,6 +579,13 @@ citySelect.addEventListener("change", () => {
   $("gen-pv-lon").value = lon;
 });
 
+// PVGIS cannot be called from the browser (CORS), so the option is removed
+// when the page runs in the static Pyodide build.
+if (API.capabilities && API.capabilities.pvgis === false) {
+  const option = document.querySelector('#gen-pv-source option[value="pvgis"]');
+  if (option) option.remove();
+}
+
 ["gen-ev-miles", "gen-ev-home", "gen-ev-battery"].forEach((id) =>
   $(id).addEventListener("change", refreshEvSummary)
 );
@@ -620,14 +643,9 @@ document.querySelectorAll("[data-generate]").forEach((button) => {
         button.disabled = true;
         button.textContent = "Fetching from PVGIS...";
         try {
-          const response = await fetch("/api/pv-profile", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              lat, lon, kwp, tilt, azimuth, resolution_min: state.resolution,
-            }),
+          const payload = await API.pvProfile({
+            lat, lon, kwp, tilt, azimuth, resolution_min: state.resolution,
           });
-          const payload = await response.json();
           if (payload.error) throw new Error(payload.error);
           applyGenerated("pv", payload.values);
         } catch (error) {
@@ -757,12 +775,7 @@ $("run").addEventListener("click", async () => {
   $("run-status").innerHTML = '<span class="spinner"></span>Running the simulation...';
   $("run").disabled = true;
   try {
-    const response = await fetch("/api/run", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-    });
-    const data = await response.json();
+    const data = await API.run(payload);
     if (data.error) throw new Error(data.error);
     renderResults(data);
     $("run-status").textContent = "Done.";
@@ -781,12 +794,7 @@ $("optimise-pcns").addEventListener("click", async () => {
   button.disabled = true;
   $("pcns-status").innerHTML = '<span class="spinner"></span>Searching...';
   try {
-    const response = await fetch("/api/optimize-arbitrage", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-    });
-    const data = await response.json();
+    const data = await API.optimizeArbitrage(payload);
     if (data.error) throw new Error(data.error);
     const values = data.charge_fractions.map((f) => Math.round(f * 100));
     ["winter", "spring", "summer", "autumn"].forEach((season, i) => {
@@ -870,23 +878,19 @@ $("run-sizing").addEventListener("click", async () => {
   if (!payload) return;
   // The sizing always uses the full demand / PV / EV profile.
   payload.system_type = "battery_ev_pv";
+  const coarse = API.capabilities && API.capabilities.coarseGrid;
   payload.sizing = {
     pv_bounds: [Number($("size-pv-lower").value), Number($("size-pv-upper").value)],
     bess_bounds: [Number($("size-bess-lower").value), Number($("size-bess-upper").value)],
-    pv_step: 0.1,
-    bess_step: 0.2,
+    pv_step: coarse ? 0.25 : 0.1,
+    bess_step: coarse ? 0.5 : 0.2,
     mode: $("sizing-mode").value,
   };
   $("sizing-status").innerHTML =
     '<span class="spinner"></span>Optimising - this can take ~60 s...';
   $("run-sizing").disabled = true;
   try {
-    const response = await fetch("/api/size", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-    });
-    const data = await response.json();
+    const data = await API.size(payload);
     if (data.error) throw new Error(data.error);
     renderSizing(data);
     $("sizing-status").textContent = "Done.";

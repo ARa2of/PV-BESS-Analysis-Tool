@@ -40,9 +40,8 @@ Python + web implementation of the PV-BESS Tool, built on top of the original MA
 ## Install and run
 
 ```bash
-cd python
-pip install -e ".[test,plot]"
-python -m pvbess.web        # web tool at http://127.0.0.1:8765
+pip install --pre pvbess      # or: pip install -e "./python[test,plot]" from source
+python -m pvbess.web          # web tool at http://127.0.0.1:8765
 python -m pvbess --inputs ../PVBT/Inputs.csv --tariff DT   # command line
 ```
 
