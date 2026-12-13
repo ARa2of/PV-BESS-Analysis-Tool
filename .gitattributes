@@ -1,0 +1,7 @@
+# Language statistics shown on GitHub
+*.m linguist-language=MATLAB
+*.py linguist-language=Python
+*.js linguist-language=JavaScript
+
+# Documentation and the bundled example data are not source code
+docs/* linguist-documentation
