@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/ARa2of/PV-BESS-Analysis-Tool/v2.0-beta/docs/logo.png" alt="PVBT logo" width="240">
+</p>
+
 # V 2.0 (Beta) - release notes
 
 Python + web implementation of the PV-BESS Tool, built on top of the original MATLAB V1
