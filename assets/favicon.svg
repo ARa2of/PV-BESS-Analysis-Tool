@@ -1,0 +1,29 @@
+<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="PV-BESS Tool">
+  <!-- PV-BESS Tool, drawn at 256, 128, 64 and 48 px (favicon-32.svg and
+       favicon-16.svg are the simplified small sizes).
+       The PERD tile (radius 14, violet to orchid along the diagonal) carries
+       a sun at the top left, eight rays about a disc, and a solar panel on a
+       post at the bottom right. The panel is a trapezoid tilted away from the
+       viewer, its three by two cells cut out of it by gaps that show the tile.
+       Warm-white shapes, round caps and joins. -->
+  <defs>
+    <linearGradient id="pv-tile" x1="4" y1="60" x2="60" y2="4" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7150c1"/>
+      <stop offset="1" stop-color="#d46bd9"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#pv-tile)"/>
+
+  <!-- The sun: a disc of radius 5.6 and rays from radius 9 to 12. -->
+  <circle cx="18" cy="20" r="5.6" fill="#fdfbf7"/>
+  <path stroke="#fdfbf7" stroke-width="3.2" stroke-linecap="round"
+        d="M 27 20 H 30 M 24.36 26.36 L 26.49 28.49 M 18 29 V 32 M 11.64 26.36 L 9.51 28.49
+           M 9 20 H 6 M 11.64 13.64 L 9.51 11.51 M 18 11 V 8 M 24.36 13.64 L 26.49 11.51"/>
+
+  <!-- The mount: a post under the panel's centre and its foot. -->
+  <path stroke="#fdfbf7" stroke-width="4" stroke-linecap="round" d="M 41 47 V 55 M 33 55 H 49"/>
+
+  <!-- The panel and the gaps between its cells. -->
+  <path d="M 31 31 H 51 L 57.5 47 H 24.5 Z" fill="#fdfbf7" stroke="#fdfbf7" stroke-width="2.5" stroke-linejoin="round"/>
+  <path stroke="url(#pv-tile)" stroke-width="2" d="M 37.67 31 L 35.5 47 M 44.33 31 L 46.5 47 M 27.75 39 H 54.25"/>
+</svg>

@@ -11,10 +11,7 @@ paper:
 > Small-Scale PV and BESS," *IEEE Transactions on Energy Conversion*, 2021,
 > doi: 10.1109/TEC.2021.3107103.
 
-It reproduces the paper's published results and extends the original with a
-web interface, profile generators, PVGIS data, Northern Ireland tariffs, a
-multi-year simulation and an optimiser for the night-charging settings (see
-`../docs/NOTES.md` for the details and known issues).
+It reproduces the paper's published results and extends the original with PVGIS data, Northern Ireland tariffs, a multi-year simulation, a sizing optimiser and an optimiser for the night-charging settings (see `../docs/NOTES.md` for the details and known issues). The app on top of it is the PERD workflow at the root of this repository (see [`../README.md`](../README.md)), which replaces the former local web interface.
 
 ## Install
 
@@ -39,20 +36,6 @@ python -m pvbess --inputs ..\PVBT\Inputs.csv --tariff TT
 
 Add ``--fixed`` to use the corrected behaviour instead of the legacy
 MATLAB quirks (see ``../docs/NOTES.md``).
-
-## Local web interface
-
-```powershell
-python -m pvbess.web
-```
-
-Then open http://127.0.0.1:8765.  No extra dependencies are needed: the
-server uses the Python standard library and the UI is plain HTML/CSS/JS
-(``python/pvbess/webui``), so it can be edited and reloaded directly.
-
-Current features: CSV/Excel upload (or the bundled London example), system
-type (battery only / battery+PV / battery+EV+PV), editable BESS, PV and
-tariff parameters, and the full results (bills, metrics, five CBAs, charts).
 
 Options:
 
@@ -88,12 +71,9 @@ pvbess/
   model.py        orchestration (one call -> all results)
   report.py       text report and matplotlib figures
   cli.py          command line entry point
-  web.py          local web server (stdlib)
-  webui/          HTML/CSS/JS front-end served by web.py
   pvgis.py        PVGIS API client
   sizing.py       PV/BESS sizing optimisation
   multiyear.py    multi-year simulation with capacity fade
-  bridge.py       JSON bridge for the browser (Pyodide) build
 ```
 
 ## Citation

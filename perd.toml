@@ -1,0 +1,19 @@
+# PERD's build and Store settings for this workflow.
+# Guide: https://perd.app/docs/workflows/publishing/#compute-class-perdtoml
+
+[compute]
+# The machine the workflow runs on, one of small, medium, large or gpu_t4.
+# small is 2 vCPU and 8 GiB. The simulations are NumPy on one core, so more
+# cores or a GPU would sit idle. Measured on one laptop core with the typical
+# example (one year at 30 min), an analysis takes about 0.1 s, or 1.2 s with
+# the multi-year simulation, the night-charging optimisation about 2 s and the
+# sizing at the default bounds about 37 s. The operations peak under 60 MB of
+# memory, also for a year at 10 min.
+class = "small"
+
+[workflow]
+summary = "Techno-economic analysis and sizing of small-scale PV and battery (BESS) systems for households, with an EV, Economy 7 tariffs, battery degradation and replacement, on a year of demand and generation data."
+tags = ["pv", "bess", "battery", "solar", "sizing", "techno-economic", "energy"]
+category = "Energy"
+license = "AGPL-3.0-or-later"
+homepage = "https://github.com/Mechtanium/PV-Analysis-Tool"

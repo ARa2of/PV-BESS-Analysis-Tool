@@ -1,0 +1,17 @@
+<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="PV-BESS Tool">
+  <!-- The 32 px drawing of favicon.svg: four rays instead of eight, wider
+       gaps between the cells and a heavier mount. -->
+  <defs>
+    <linearGradient id="pv-tile" x1="4" y1="60" x2="60" y2="4" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7150c1"/>
+      <stop offset="1" stop-color="#d46bd9"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#pv-tile)"/>
+  <circle cx="18" cy="20" r="6.5" fill="#fdfbf7"/>
+  <path stroke="#fdfbf7" stroke-width="4" stroke-linecap="round"
+        d="M 28 20 H 31 M 18 30 V 33 M 8 20 H 5 M 18 10 V 7"/>
+  <path stroke="#fdfbf7" stroke-width="5" stroke-linecap="round" d="M 41 47 V 55 M 33 56 H 49"/>
+  <path d="M 31 31 H 51 L 57.5 47 H 24.5 Z" fill="#fdfbf7" stroke="#fdfbf7" stroke-width="3" stroke-linejoin="round"/>
+  <path stroke="url(#pv-tile)" stroke-width="3" d="M 37.67 31 L 35.5 47 M 44.33 31 L 46.5 47 M 27.75 39 H 54.25"/>
+</svg>

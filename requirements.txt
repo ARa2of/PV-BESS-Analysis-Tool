@@ -1,0 +1,10 @@
+# The workflow's own Python dependencies. The build installs perd-worker
+# itself, after this file and pinned to the control plane's version, so it is
+# not listed here.
+#
+# pvbess is the PV-BESS Tool's simulation and sizing engine (AGPL-3.0-or-later),
+# whose source is python/ in this repository. The workflow reuses the request and
+# response helpers of pvbess.web, which the published 2.0.0b1 still ships, while
+# python/ no longer carries the web app, so the engine comes from PyPI.
+pvbess==2.0.0b1
+numpy==2.5.5
